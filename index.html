@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillGap AI resume and job description analyzer">
+  <title>SkillGap AI — Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <section id="authView" class="auth-view">
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">✦</span><span>SkillGap <b>AI</b></span></div>
+      <button id="authThemeBtn" class="icon-button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <p class="eyebrow">YOUR CAREER WORKSPACE</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authSubtitle" class="muted">Sign in to pick up where you left off.</p>
+      <div class="auth-tabs">
+        <button id="loginTab" class="auth-tab active" type="button">Sign in</button>
+        <button id="signupTab" class="auth-tab" type="button">Create account</button>
+      </div>
+      <form id="authForm">
+        <label id="nameField" class="hidden">Full name<input id="fullName" type="text" autocomplete="name" placeholder="Your full name"></label>
+        <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" required></label>
+        <button id="authSubmit" class="primary-button" type="submit"><span>Create account</span><span>→</span></button>
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </form>
+      <p class="auth-footnote">Your workspace data is stored in this browser.</p>
+    </div>
+  </section>
+
+  <section id="appView" class="app-view hidden">
+    <header class="mobile-topbar">
+      <button id="menuBtn" class="icon-button" type="button" aria-label="Open menu">☰</button>
+      <div class="brand"><span class="brand-mark">✦</span>SkillGap <b>AI</b></div>
+      <button id="themeBtn" class="icon-button" type="button" aria-label="Toggle theme">◐</button>
+    </header>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>SkillGap <b>AI</b></span></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard" type="button">⌂ <span>Dashboard</span></button>
+        <button class="nav-link" data-view="analyze" type="button">⌕ <span>Analyze resume</span></button>
+        <button class="nav-link" data-view="history" type="button">◷ <span>History</span></button>
+        <button class="nav-link" data-view="about" type="button">ⓘ <span>About</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><span id="avatar" class="avatar">S</span><span><strong id="profileName">User</strong><small id="profileEmail"></small></span></div>
+        <button id="logoutBtn" class="logout-button" type="button">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div><p id="pageEyebrow" class="eyebrow">YOUR CAREER WORKSPACE</p><h1 id="pageTitle">Good to see you</h1><p id="pageDescription" class="muted">A clearer picture of your next career move starts here.</p></div>
+        <button id="themeBtnDesktop" class="icon-button" type="button" aria-label="Toggle theme" onclick="document.getElementById('themeBtn').click()">◐</button>
+      </header>
+
+      <section id="view-dashboard" class="view-section">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Analyses completed</span><strong id="statCount">0</strong></article>
+          <article class="stat-card"><span>Average match</span><strong id="statAverage">0<span class="stat-unit">%</span></strong></article>
+          <article class="stat-card"><span>Best match</span><strong id="statBest">0<span class="stat-unit">%</span></strong></article>
+          <article class="stat-card"><span>Skills to strengthen</span><strong id="statGaps">0</strong></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Match score trend</h2></div></div><div class="chart-wrap"><canvas id="trendChart"></canvas><p id="chartEmpty" class="chart-empty">Your analysis scores will appear here.</p></div></article>
+          <article class="panel"><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent analysis</h2><div id="latestResult"></div><button class="secondary-button" data-go="history" type="button">View history</button></article>
+        </div>
+        <div class="cta-panel"><div><p class="eyebrow">READY FOR YOUR NEXT STEP?</p><h2>Find out how your resume aligns with a role.</h2></div><button class="primary-button" data-go="analyze" type="button">Analyze my resume →</button></div>
+      </section>
+
+      <section id="view-analyze" class="view-section hidden">
+        <div class="analyzer-grid">
+          <article class="panel">
+            <p class="eyebrow">STEP 1</p><h2>Your resume</h2><p class="muted">Upload a PDF/TXT file or paste your resume text below.</p>
+            <div id="resumeDropZone" class="drop-zone" role="button" tabindex="0"><strong>＋ Upload your resume</strong><span>PDF, DOC, DOCX, TXT or image · Maximum 12 MB</span><input id="resumeFile" type="file" accept=".pdf,.doc,.docx,.txt,.md,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,.gif" hidden></div>
+            <p id="fileStatus" class="message" aria-live="polite"></p>
+            <label>Resume text<textarea id="resumeText" rows="12" placeholder="Paste your resume content here..."></textarea></label>
+            <p class="count"><span id="resumeCount">0</span> characters</p>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">STEP 2</p><h2>Target role</h2><p class="muted">Paste a job description or start with a sample template.</p>
+            <label>Choose a role template<select id="jobTemplate"><option value="">Select a template</option><option>Data Analyst</option><option>ML Engineer</option><option>Web Developer</option><option>AI Intern</option></select></label>
+            <label>Job description<textarea id="jobText" rows="16" placeholder="Paste the job description and required skills..."></textarea></label>
+            <p class="count"><span id="jobCount">0</span> characters</p>
+            <button id="analyzeBtn" class="primary-button" type="button"><span class="button-label">Analyze my fit</span> →</button>
+            <p id="analysisMessage" class="message" aria-live="polite"></p>
+          </article>
+        </div>
+        <section id="analysisResult" class="analysis-result hidden"></section>
+      </section>
+
+      <section id="view-history" class="view-section hidden">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">PAST COMPARISONS</p><h2>Your analysis history</h2></div><button id="clearHistoryBtn" class="secondary-button" type="button">Clear history</button></div><div id="historyContent"></div></div>
+      </section>
+
+      <section id="view-about" class="view-section hidden">
+        <article class="panel about-panel"><p class="eyebrow">ABOUT THE PROJECT</p><h2>Make your next career step clearer.</h2><p>SkillGap AI compares the skills mentioned in a job description with the skills found in your resume. It highlights matched skills, potential gaps, and practical next steps.</p><div class="about-points"><div><strong>01</strong><span>Compare role requirements with resume content.</span></div><div><strong>02</strong><span>Review skill-category alignment and missing keywords.</span></div><div><strong>03</strong><span>Use practical suggestions to plan your next steps.</span></div></div><p class="muted">This browser-based demo provides keyword-based guidance, not a hiring decision or a substitute for reviewing your experience.</p></article>
+      </section>
+      <footer class="app-footer"><span>SkillGap AI · Resume Keyword &amp; Skill Gap Analyzer</span><button id="footerThemeBtn" type="button">Switch to dark appearance</button></footer>
+    </main>
+  </section>
+</body>
+</html>
